@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>Perspective Warp</AssemblyTitle>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <!-- Paint.NET 5.2 needs the .NET 11 SDK to build against; pass -p:PdnDir=... to use a 5.1 copy instead. -->
+    <PdnDir Condition="'$(PdnDir)'==''">C:\Program Files\paint.net</PdnDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(PdnDir)\PaintDotNet.*.dll" Exclude="$(PdnDir)\*Native*.dll;$(PdnDir)\PaintDotNet.ShellExtension*.dll" Private="false" />
+  </ItemGroup>
+</Project>
